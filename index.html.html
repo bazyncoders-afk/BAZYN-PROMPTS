@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bazyn Prompts — Free AI Prompts for ChatGPT, Claude, Midjourney &amp; More</title>
+<meta name="description" content="Bazyn Prompts is a free AI prompt marketplace with thousands of ready-to-use prompts for ChatGPT, Claude, Gemini, Midjourney, DALL·E and more. No paywall, no sign-up required to copy.">
+<meta name="keywords" content="free ai prompts, chatgpt prompts, claude prompts, midjourney prompts, prompt marketplace, prompt engineering, ai prompt library">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.bazynprompts.com/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bazyn Prompts">
+<meta property="og:title" content="Bazyn Prompts — Free AI Prompts for ChatGPT, Claude, Midjourney & More">
+<meta property="og:description" content="Thousands of free, ready-to-use AI prompts. Browse, copy, save and share — no paywall, ever.">
+<meta property="og:url" content="https://www.bazynprompts.com/">
+<meta property="og:image" content="https://www.bazynprompts.com/og-cover.jpg">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bazyn Prompts — Free AI Prompts for ChatGPT, Claude, Midjourney & More">
+<meta name="twitter:description" content="Thousands of free, ready-to-use AI prompts. Browse, copy, save and share — no paywall, ever.">
+<meta name="twitter:image" content="https://www.bazynprompts.com/og-cover.jpg">
+
+<!-- JSON-LD: Organization + WebSite + FAQ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Bazyn Prompts",
+  "url": "https://www.bazynprompts.com/",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.bazynprompts.com/search?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Bazyn Prompts really free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every prompt in the library is free to view, copy and use, with no paywall and no account required." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which AI models are supported?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Prompts are tagged for ChatGPT, Claude, Gemini, Midjourney, DALL·E, Stable Diffusion and general-purpose use, so you can filter by the model you work with." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I submit my own prompt?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Creators can submit prompts for review and build a public profile with their own collection." }
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0B0F19;
+  --bg-soft:#0E1424;
+  --surface:#141C2E;
+  --surface-2:#1A2338;
+  --glass:rgba(255,255,255,0.045);
+  --border:rgba(255,255,255,0.09);
+  --text:#E8ECF4;
+  --text-muted:#8A93A8;
+  --accent:#00E5C7;
+  --accent-ink:#04241f;
+  --accent-2:#FF7A57;
+  --accent-soft:rgba(0,229,199,0.14);
+  --shadow:rgba(2,6,16,0.55);
+  --radius-lg:22px;
+  --radius-md:14px;
+  --radius-sm:9px;
+}
+html[data-theme="light"]{
+  --bg:#F2F4F9;
+  --bg-soft:#E8ECF4;
+  --surface:#FFFFFF;
+  --surface-2:#F6F8FC;
+  --glass:rgba(11,15,25,0.035);
+  --border:rgba(11,15,25,0.09);
+  --text:#10141F;
+  --text-muted:#5B6478;
+  --accent:#00998A;
+  --accent-ink:#e6fbf8;
+  --accent-2:#D9502F;
+  --accent-soft:rgba(0,153,138,0.12);
+  --shadow:rgba(20,30,55,0.14);
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  transition:background .4s ease, color .4s ease;
+  overflow-x:hidden;
+}
+h1,h2,h3,.display{
+  font-family:'Space Grotesk',sans-serif;
+  letter-spacing:-0.02em;
+  margin:0;
+}
+code, .mono{ font-family:'JetBrains Mono',monospace; }
+a{ color:inherit; text-decoration:none; }
+button{ font-family:inherit; cursor:pointer; }
+::selection{ background:var(--accent); color:#001410; }
+:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; }
+}
+
+.wrap{ max-width:1240px; margin:0 auto; padding:0 24px; }
+
+/* ---------- HEADER ---------- */
+header.site{
+  position:sticky; top:0; z-index:50;
+  backdrop-filter:blur(14px);
+  background:color-mix(in srgb, var(--bg) 78%, transparent);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  display:flex; align-items:center; justify-content:space-between;
+  height:74px;
+}
+.logo{ display:flex; align-items:center; gap:9px; font-family:'Space Grotesk'; font-weight:700; font-size:1.35rem; }
+.logo .dot{
+  width:10px; height:10px; border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 16px 3px var(--accent-soft);
+}
+.logo small{ font-family:'Inter'; font-weight:500; color:var(--text-muted); font-size:0.62em; letter-spacing:0.06em; text-transform:uppercase; margin-left:2px; }
+
+.nav-links{ display:flex; gap:30px; align-items:center; }
+.nav-links a{ font-size:0.93rem; color:var(--text-muted); font-weight:500; transition:color .2s; }
+.nav-links a:hover{ color:var(--text); }
+
+.nav-actions{ display:flex; align-items:center; gap:14px; }
+
+.theme-toggle{
+  width:44px; height:44px; border-radius:50%;
+  border:1px solid var(--border);
+  background:var(--glass);
+  display:flex; align-items:center; justify-content:center;
+  position:relative; transition:transform .5s cubic-bezier(.2,1.4,.4,1), background .3s;
+}
+.theme-toggle:hover{ transform:rotate(20deg); }
+.theme-toggle svg{ width:19px; height:19px; }
+.icon-sun{ display:none; }
+html[data-theme="light"] .icon-moon{ display:none; }
+html[data-theme="light"] .icon-sun{ display:block; }
+
+.btn{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:11px 20px; border-radius:100px;
+  font-weight:600; font-size:0.9rem; border:1px solid transparent;
+  transition:transform .25s cubic-bezier(.2,1.2,.3,1), box-shadow .25s, background .25s;
+}
+.btn-primary{ background:var(--accent); color:var(--accent-ink); }
+.btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 26px -8px var(--accent-soft), 0 0 0 6px var(--accent-soft); }
+.btn-ghost{ border-color:var(--border); color:var(--text); background:var(--glass); }
+.btn-ghost:hover{ transform:translateY(-2px); border-color:var(--accent); }
+
+.burger{ display:none; }
+
+/* ---------- HERO / BASIN ---------- */
+.basin{
+  position:relative;
+  padding:88px 0 60px;
+  overflow:hidden;
+  isolation:isolate;
+}
+.basin::before{
+  content:"";
+  position:absolute; inset:-20% -10% auto -10%;
+  height:130%;
+  background:
+    radial-gradient(60% 55% at 50% 100%, var(--accent-soft), transparent 70%),
+    radial-gradient(40% 40% at 15% 20%, rgba(255,122,87,0.10), transparent 70%);
+  z-index:-1;
+  filter:blur(10px);
+}
+.basin-floor{
+  position:absolute; left:0; right:0; bottom:0; height:46%;
+  background:linear-gradient(to top, color-mix(in srgb, var(--accent) 10%, transparent), transparent);
+  z-index:-1;
+  mask-image:linear-gradient(to top, black, transparent);
+}
+
+.hero-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:50px; align-items:center; }
+
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:7px 14px; border-radius:100px;
+  background:var(--glass); border:1px solid var(--border);
+  font-size:0.78rem; font-weight:600; color:var(--text-muted);
+  letter-spacing:0.02em;
+  margin-bottom:22px;
+}
+.eyebrow .pip{ width:7px;height:7px;border-radius:50%; background:var(--accent); }
+
+h1.headline{ font-size:clamp(2.4rem, 4.6vw, 3.7rem); line-height:1.04; font-weight:700; }
+h1.headline em{ font-style:normal; color:var(--accent); position:relative; }
+
+.sub{ margin-top:20px; font-size:1.08rem; color:var(--text-muted); max-width:520px; line-height:1.6; }
+
+.search-shell{
+  margin-top:34px;
+  display:flex; align-items:center; gap:10px;
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:100px; padding:8px 8px 8px 22px;
+  box-shadow:0 20px 40px -20px var(--shadow);
+}
+.search-shell svg{ width:19px;height:19px; color:var(--text-muted); flex-shrink:0; }
+.search-shell input{
+  flex:1; border:none; outline:none; background:transparent; color:var(--text);
+  font-size:0.98rem; font-family:'Inter'; padding:10px 0;
+}
+.search-shell input::placeholder{ color:var(--text-muted); }
+.search-shell button{
+  background:var(--accent); color:var(--accent-ink); border:none;
+  padding:12px 22px; border-radius:100px; font-weight:600; font-size:0.9rem;
+  white-space:nowrap;
+}
+
+.quick-chips{ margin-top:16px; display:flex; gap:9px; flex-wrap:wrap; }
+.quick-chip{
+  font-size:0.8rem; padding:6px 13px; border-radius:100px;
+  border:1px solid var(--border); color:var(--text-muted); background:var(--glass);
+  transition:all .2s;
+}
+.quick-chip:hover{ color:var(--text); border-color:var(--accent); }
+
+.stat-row{ margin-top:38px; display:flex; gap:34px; }
+.stat b{ font-family:'Space Grotesk'; font-size:1.5rem; display:block; }
+.stat span{ font-size:0.8rem; color:var(--text-muted); }
+
+/* hero floating 3D cards */
+.hero-stage{ position:relative; height:460px; perspective:1200px; }
+.float-card{
+  position:absolute;
+  width:230px;
+  padding:18px;
+  border-radius:var(--radius-md);
+  background:var(--surface);
+  border:1px solid var(--border);
+  box-shadow:0 30px 60px -20px var(--shadow);
+  transform-style:preserve-3d;
+  transition:transform .12s ease-out;
+  animation:drift 7s ease-in-out infinite;
+}
+.float-card .fc-tag{ font-size:0.68rem; color:var(--accent); font-weight:700; text-transform:uppercase; letter-spacing:0.05em; }
+.float-card .fc-title{ font-family:'Space Grotesk'; font-weight:600; font-size:0.95rem; margin-top:6px; }
+.float-card .fc-body{ font-family:'JetBrains Mono'; font-size:0.68rem; color:var(--text-muted); margin-top:8px; line-height:1.5; }
+.fc-1{ top:0; left:8%; animation-delay:0s; }
+.fc-2{ top:36%; left:44%; animation-delay:1.4s; z-index:2; }
+.fc-3{ top:66%; left:4%; animation-delay:2.8s; }
+@keyframes drift{
+  0%,100%{ transform:translateY(0px) rotateZ(-1.5deg); }
+  50%{ transform:translateY(-16px) rotateZ(1.2deg); }
+}
+
+/* ---------- SECTIONS ---------- */
+section{ padding:64px 0; }
+.section-head{ display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:30px; gap:20px; flex-wrap:wrap; }
+.section-head h2{ font-size:1.85rem; font-weight:700; }
+.section-head p{ color:var(--text-muted); margin-top:8px; font-size:0.95rem; }
+.section-link{ font-size:0.88rem; font-weight:600; color:var(--accent); white-space:nowrap; }
+
+/* categories */
+.cat-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(140px,1fr)); gap:12px; }
+.cat-card{
+  padding:18px 16px; border-radius:var(--radius-md);
+  background:var(--surface); border:1px solid var(--border);
+  transition:transform .25s cubic-bezier(.2,1.1,.3,1), border-color .25s, background .25s;
+}
+.cat-card:hover{ transform:translateY(-4px); border-color:var(--accent); background:var(--surface-2); }
+.cat-card .ic{ font-size:1.5rem; }
+.cat-card .nm{ font-weight:600; font-size:0.92rem; margin-top:10px; }
+.cat-card .ct{ font-size:0.74rem; color:var(--text-muted); margin-top:2px; }
+
+/* controls */
+.controls{
+  display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+  margin-bottom:26px; padding:14px; border-radius:var(--radius-md);
+  background:var(--glass); border:1px solid var(--border);
+}
+.chip{
+  padding:8px 15px; border-radius:100px; font-size:0.82rem; font-weight:600;
+  border:1px solid var(--border); color:var(--text-muted); background:var(--surface);
+  transition:all .18s;
+}
+.chip:hover{ color:var(--text); }
+.chip.active{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+.spacer{ flex:1; }
+select#sortSelect{
+  background:var(--surface); color:var(--text); border:1px solid var(--border);
+  border-radius:100px; padding:9px 14px; font-size:0.82rem; font-weight:600; font-family:'Inter';
+}
+
+/* prompt grid */
+.grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(270px,1fr)); gap:20px; perspective:1400px; }
+.p-card{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-md);
+  padding:20px; display:flex; flex-direction:column; gap:12px;
+  transform-style:preserve-3d; transition:transform .15s ease-out, box-shadow .3s;
+  cursor:pointer; position:relative;
+}
+.p-card:hover{ box-shadow:0 30px 50px -22px var(--shadow); }
+.p-card .p-top{ display:flex; justify-content:space-between; align-items:flex-start; }
+.model-badge{
+  font-size:0.66rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;
+  padding:4px 9px; border-radius:6px; background:var(--accent-soft); color:var(--accent);
+}
+.fav-btn{
+  width:32px;height:32px;border-radius:50%; border:1px solid var(--border); background:var(--glass);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  transition:transform .2s, border-color .2s;
+}
+.fav-btn svg{ width:15px;height:15px; stroke:var(--text-muted); fill:none; transition:.2s;}
+.fav-btn.active svg{ fill:var(--accent-2); stroke:var(--accent-2); }
+.fav-btn:hover{ transform:scale(1.1); }
+
+.p-card h3{ font-size:1.02rem; font-weight:600; line-height:1.35; }
+.p-desc{ font-size:0.82rem; color:var(--text-muted); line-height:1.55; flex:1; }
+.p-tags{ display:flex; gap:6px; flex-wrap:wrap; }
+.p-tag{ font-size:0.68rem; padding:3px 9px; border-radius:100px; background:var(--surface-2); color:var(--text-muted); border:1px solid var(--border); }
+
+.p-meta{ display:flex; align-items:center; gap:14px; font-size:0.74rem; color:var(--text-muted); }
+.p-meta span{ display:flex; align-items:center; gap:4px; }
+.p-meta svg{ width:13px;height:13px; }
+
+.p-foot{ display:flex; gap:8px; margin-top:2px; }
+.copy-btn{
+  flex:1; background:var(--surface-2); border:1px solid var(--border); color:var(--text);
+  padding:10px; border-radius:var(--radius-sm); font-size:0.8rem; font-weight:600;
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  transition:background .2s, border-color .2s, color .2s;
+}
+.copy-btn:hover{ border-color:var(--accent); color:var(--accent); }
+.copy-btn.copied{ background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+.copy-btn svg{ width:14px;height:14px; }
+
+.empty-state{ text-align:center; padding:70px 20px; color:var(--text-muted); }
+.empty-state b{ display:block; color:var(--text); font-size:1.1rem; margin-bottom:6px; font-family:'Space Grotesk'; }
+
+/* value props */
+.value-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.value-card{ padding:26px; border-radius:var(--radius-md); background:var(--surface); border:1px solid var(--border); }
+.value-card .vi{ width:42px;height:42px;border-radius:11px; background:var(--accent-soft); display:flex; align-items:center; justify-content:center; margin-bottom:16px;}
+.value-card .vi svg{ width:20px;height:20px; stroke:var(--accent); }
+.value-card h3{ font-size:1.05rem; margin-bottom:8px; }
+.value-card p{ font-size:0.87rem; color:var(--text-muted); line-height:1.6; }
+
+/* FAQ */
+.faq{ max-width:820px; }
+details.faq-item{
+  border-bottom:1px solid var(--border); padding:18px 4px;
+}
+details.faq-item summary{
+  font-weight:600; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; font-size:0.98rem;
+}
+details.faq-item summary::-webkit-details-marker{ display:none; }
+details.faq-item summary::after{ content:"+"; font-size:1.3rem; color:var(--accent); }
+details.faq-item[open] summary::after{ content:"–"; }
+details.faq-item p{ margin-top:12px; color:var(--text-muted); font-size:0.88rem; line-height:1.6; }
+
+/* newsletter */
+.news-band{
+  border-radius:var(--radius-lg); background:linear-gradient(135deg, var(--surface), var(--surface-2));
+  border:1px solid var(--border); padding:44px; display:flex; justify-content:space-between; align-items:center; gap:30px; flex-wrap:wrap;
+}
+.news-band h2{ font-size:1.5rem; max-width:400px; }
+.news-form{ display:flex; gap:10px; }
+.news-form input{
+  padding:13px 16px; border-radius:100px; border:1px solid var(--border); background:var(--bg); color:var(--text);
+  min-width:230px; font-family:'Inter';
+}
+
+/* footer */
+footer{ border-top:1px solid var(--border); padding:56px 0 30px; margin-top:20px; }
+.foot-grid{ display:grid; grid-template-columns:1.4fr repeat(4,1fr); gap:30px; }
+.foot-col h4{ font-size:0.8rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); margin-bottom:14px; }
+.foot-col a{ display:block; font-size:0.87rem; color:var(--text-muted); margin-bottom:10px; transition:color .2s; }
+.foot-col a:hover{ color:var(--accent); }
+.foot-bottom{ margin-top:40px; padding-top:24px; border-top:1px solid var(--border); display:flex; justify-content:space-between; color:var(--text-muted); font-size:0.8rem; flex-wrap:wrap; gap:10px; }
+
+/* modal */
+.modal-back{
+  position:fixed; inset:0; background:rgba(4,8,16,0.6); backdrop-filter:blur(6px);
+  display:none; align-items:center; justify-content:center; z-index:100; padding:20px;
+}
+.modal-back.open{ display:flex; }
+.modal{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg);
+  max-width:640px; width:100%; max-height:86vh; overflow:auto; padding:32px;
+  box-shadow:0 40px 90px -30px var(--shadow);
+}
+.modal-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
+.modal-close{ width:36px;height:36px;border-radius:50%; border:1px solid var(--border); background:var(--glass); flex-shrink:0; }
+.modal h2{ font-size:1.4rem; margin-bottom:4px; }
+.modal .p-desc{ margin-bottom:6px; }
+.modal-body{
+  margin-top:18px; background:var(--bg-soft); border:1px solid var(--border); border-radius:var(--radius-md);
+  padding:18px; font-family:'JetBrains Mono'; font-size:0.83rem; line-height:1.7; white-space:pre-wrap; color:var(--text);
+}
+
+/* toast */
+#toast{
+  position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(120%);
+  background:var(--accent); color:var(--accent-ink); padding:12px 22px; border-radius:100px;
+  font-weight:600; font-size:0.86rem; z-index:200; transition:transform .35s cubic-bezier(.2,1.3,.4,1);
+  box-shadow:0 20px 40px -14px var(--shadow);
+}
+#toast.show{ transform:translateX(-50%) translateY(0); }
+
+/* responsive */
+@media (max-width:980px){
+  .hero-grid{ grid-template-columns:1fr; }
+  .hero-stage{ height:300px; margin-top:20px; }
+  .value-grid{ grid-template-columns:1fr; }
+  .foot-grid{ grid-template-columns:1fr 1fr; }
+}
+@media (max-width:720px){
+  .nav-links{ display:none; }
+  .burger{ display:flex; width:40px;height:40px; border-radius:10px; border:1px solid var(--border); background:var(--glass); align-items:center; justify-content:center; }
+  .burger svg{ width:18px;height:18px; }
+  .stat-row{ gap:22px; flex-wrap:wrap; }
+  .news-band{ flex-direction:column; align-items:flex-start; }
+  .foot-grid{ grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="#top" class="logo"><span class="dot"></span>BAZYN<small>Prompts</small></a>
+    <nav class="nav-links">
+      <a href="#explore">Explore</a>
+      <a href="#categories">Categories</a>
+      <a href="#faq">FAQ</a>
+      <a href="#submit">Submit a prompt</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark or light theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a href="#explore" class="btn btn-ghost" id="favNavBtn">Favorites <span id="favCount">0</span></a>
+      <a href="#explore" class="btn btn-primary">Browse free prompts</a>
+      <button class="burger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="basin">
+    <div class="basin-floor"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow"><span class="pip"></span>10,482 prompts · 100% free, forever</div>
+        <h1 class="headline">Every AI prompt you'll ever need, <em>free of charge</em>.</h1>
+        <p class="sub">Bazyn Prompts is an open library of tested prompts for ChatGPT, Claude, Gemini, Midjourney and more — built by a community that believes good prompts shouldn't sit behind a paywall.</p>
+
+        <form class="search-shell" id="heroSearchForm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="text" id="searchInput" placeholder="Search “landing page copy”, “product photo”, “SQL query”…" aria-label="Search prompts">
+          <button type="submit">Search</button>
+        </form>
+        <div class="quick-chips">
+          <span class="quick-chip" data-quick="marketing">Marketing copy</span>
+          <span class="quick-chip" data-quick="midjourney">Midjourney portraits</span>
+          <span class="quick-chip" data-quick="coding">Debug code</span>
+          <span class="quick-chip" data-quick="seo">SEO briefs</span>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat"><b id="statPrompts">10,482</b><span>Free prompts</span></div>
+          <div class="stat"><b>38</b><span>Categories</span></div>
+          <div class="stat"><b>0</b><span>Cost, always</span></div>
+        </div>
+      </div>
+
+      <div class="hero-stage" id="heroStage">
+        <div class="float-card fc-1"><div class="fc-tag">Claude</div><div class="fc-title">Rewrite for clarity</div><div class="fc-body">"Rewrite the paragraph below for a 9th-grade reading level while keeping every fact intact…"</div></div>
+        <div class="float-card fc-2"><div class="fc-tag">Midjourney</div><div class="fc-title">Studio product shot</div><div class="fc-body">"a ceramic mug on a linen surface, soft window light, 50mm lens, shallow depth of field --ar 4:5"</div></div>
+        <div class="float-card fc-3"><div class="fc-tag">ChatGPT</div><div class="fc-title">Weekly report builder</div><div class="fc-body">"Turn these five bullet updates into a concise status report for a non-technical manager…"</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section id="categories">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Browse by category</h2>
+          <p>Every prompt is tagged so you can filter by the tool you actually use.</p>
+        </div>
+      </div>
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+  </section>
+
+  <!-- EXPLORE / GRID -->
+  <section id="explore">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Explore the library</h2>
+          <p id="resultsCount">Showing all prompts</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="chip active" data-filter="all">All models</button>
+        <button class="chip" data-filter="ChatGPT">ChatGPT</button>
+        <button class="chip" data-filter="Claude">Claude</button>
+        <button class="chip" data-filter="Gemini">Gemini</button>
+        <button class="chip" data-filter="Midjourney">Midjourney</button>
+        <button class="chip" data-filter="DALL·E">DALL·E</button>
+        <div class="spacer"></div>
+        <select id="sortSelect">
+          <option value="trending">Sort: Trending</option>
+          <option value="newest">Sort: Newest</option>
+          <option value="copied">Sort: Most copied</option>
+          <option value="liked">Sort: Most liked</option>
+          <option value="rated">Sort: Highest rated</option>
+        </select>
+      </div>
+
+      <div class="grid" id="promptGrid"></div>
+    </div>
+  </section>
+
+  <!-- VALUE PROPS -->
+  <section>
+    <div class="wrap">
+      <div class="section-head"><div><h2>Why Bazyn stays free</h2></div></div>
+      <div class="value-grid">
+        <div class="value-card">
+          <div class="vi"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></div>
+          <h3>Community-tested</h3>
+          <p>Every prompt is rated and refined by the people who actually use it, so quality rises to the top on its own.</p>
+        </div>
+        <div class="value-card">
+          <div class="vi"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></div>
+          <h3>No paywall, no gimmicks</h3>
+          <p>Copying a prompt never requires a card, a credit balance, or a "pro" tier. The library stays open.</p>
+        </div>
+        <div class="value-card">
+          <div class="vi"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+          <h3>Built for daily use</h3>
+          <p>Save favorites, follow creators, and build your own collections so the right prompt is always one click away.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head"><div><h2>Frequently asked</h2></div></div>
+      <div class="faq">
+        <details class="faq-item" open>
+          <summary>Is Bazyn Prompts really free?</summary>
+          <p>Yes. Every prompt in the library is free to view, copy and use, with no paywall and no account required.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Which AI models are supported?</summary>
+          <p>Prompts are tagged for ChatGPT, Claude, Gemini, Midjourney, DALL·E, Stable Diffusion and general-purpose use, so you can filter by the model you work with.</p>
+        </details>
+        <details class="faq-item" id="submit">
+          <summary>Can I submit my own prompt?</summary>
+          <p>Yes. Creators can submit prompts for review and build a public profile with their own collection of work.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do I need an account to copy a prompt?</summary>
+          <p>No. Browsing and copying is completely open. Creating a free account only adds favorites, collections and following creators.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section>
+    <div class="wrap">
+      <div class="news-band">
+        <h2>Get one great prompt in your inbox, every week.</h2>
+        <form class="news-form" onsubmit="event.preventDefault(); showToast('Thanks — check your inbox to confirm.');">
+          <input type="email" placeholder="you@email.com" required aria-label="Email address">
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-col">
+      <a href="#top" class="logo"><span class="dot"></span>BAZYN<small>Prompts</small></a>
+      <p style="color:var(--text-muted); font-size:0.85rem; margin-top:14px; line-height:1.6; max-width:260px;">A free, community-built library of AI prompts. No paywall — ever.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Explore</h4>
+      <a href="#categories">Categories</a>
+      <a href="#explore">Trending</a>
+      <a href="#explore">Newest</a>
+      <a href="#explore">Top rated</a>
+    </div>
+    <div class="foot-col">
+      <h4>Models</h4>
+      <a href="#explore" data-quick-footer="ChatGPT">ChatGPT</a>
+      <a href="#explore" data-quick-footer="Claude">Claude</a>
+      <a href="#explore" data-quick-footer="Midjourney">Midjourney</a>
+      <a href="#explore" data-quick-footer="Gemini">Gemini</a>
+    </div>
+    <div class="foot-col">
+      <h4>Company</h4>
+      <a href="#faq">FAQ</a>
+      <a href="#submit">Submit a prompt</a>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 Bazyn Prompts. All prompts remain free.</span>
+    <span>Made for people who prompt every day.</span>
+  </div>
+</footer>
+
+<div class="modal-back" id="modalBack">
+  <div class="modal" id="modalCard" role="dialog" aria-modal="true"></div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ---------------- DATA ---------------- */
+const PROMPTS = [
+  {id:1, title:"High-converting landing page copy", model:"ChatGPT", cat:"Marketing", tags:["copywriting","landing page","conversion"], desc:"Generates persuasive above-the-fold copy for a SaaS landing page from a short product brief.", body:"You are a senior direct-response copywriter. Using the product description below, write above-the-fold landing page copy: a headline (under 10 words), a subheadline (under 20 words), and three supporting bullet points that lead with outcomes, not features.\n\nProduct description: {describe your product here}\nTarget audience: {who buys this}\nMain objection to overcome: {biggest hesitation}", views:12400, copies:3820, likes:1290, rating:4.8, date:"2026-06-02"},
+  {id:2, title:"Rewrite for a 9th-grade reading level", model:"Claude", cat:"Writing", tags:["editing","clarity","readability"], desc:"Simplifies dense writing without losing any factual detail.", body:"Rewrite the following passage so it reads at a 9th-grade level. Keep every fact, number, and name exactly as written. Shorten sentences, replace jargon with plain words, and keep the original paragraph breaks.\n\nPassage:\n{paste your text here}", views:9800, copies:4210, likes:1510, rating:4.9, date:"2026-05-18"},
+  {id:3, title:"Studio product photo prompt", model:"Midjourney", cat:"Image Generation", tags:["product photography","studio","commercial"], desc:"A reusable template for clean, commercial-grade product shots.", body:"a {product} on a {surface material} surface, soft directional window light, 50mm lens, shallow depth of field, minimal shadow, neutral background, commercial product photography --ar 4:5 --style raw", views:15600, copies:6100, likes:2430, rating:4.7, date:"2026-04-30"},
+  {id:4, title:"SQL query explainer & fixer", model:"ChatGPT", cat:"Coding", tags:["sql","debugging","database"], desc:"Explains what a query does line by line, then flags performance issues.", body:"Act as a senior database engineer. For the SQL query below: (1) explain what it does in plain English, line by line, (2) identify any likely performance issues, and (3) suggest one optimized rewrite with a one-line reason for each change.\n\nQuery:\n{paste your SQL here}", views:8300, copies:3010, likes:980, rating:4.6, date:"2026-06-10"},
+  {id:5, title:"Weekly status report builder", model:"Claude", cat:"Productivity", tags:["reporting","management","summaries"], desc:"Turns messy bullet notes into a polished status update for leadership.", body:"Turn the raw bullet notes below into a concise weekly status report for a non-technical manager. Structure it as: Summary (2 sentences), Wins, Risks, Next week's focus. Keep the whole report under 200 words.\n\nRaw notes:\n{paste your bullet points here}", views:6700, copies:2540, likes:870, rating:4.7, date:"2026-05-02"},
+  {id:6, title:"SEO meta title & description batch", model:"ChatGPT", cat:"SEO", tags:["on-page seo","metadata","serp"], desc:"Produces click-worthy title tags and descriptions within character limits.", body:"For each page topic below, write an SEO title tag (max 60 characters) and meta description (max 155 characters) that includes the primary keyword naturally and gives a concrete reason to click.\n\nPage topics:\n1. {topic one}\n2. {topic two}\n3. {topic three}", views:5400, copies:1980, likes:640, rating:4.5, date:"2026-06-15"},
+  {id:7, title:"Cinematic character concept art", model:"Midjourney", cat:"Image Generation", tags:["concept art","character design","cinematic"], desc:"A flexible frame for original character concept art in a cinematic style.", body:"concept art of a {character description}, cinematic lighting, intricate costume detail, painterly texture, dramatic rim light, dark moody background, trending on artstation, highly detailed --ar 2:3 --v 6", views:11200, copies:5230, likes:2010, rating:4.8, date:"2026-03-22"},
+  {id:8, title:"Explain any topic like I'm new to it", model:"Gemini", cat:"Education", tags:["learning","explainers","tutoring"], desc:"Breaks a complex topic into a beginner-friendly explanation with an analogy.", body:"Explain {topic} to someone with no background in the subject. Use one everyday analogy, define any technical term the first time you use it, and end with a two-sentence summary I could repeat to a friend.", views:7300, copies:2870, likes:990, rating:4.6, date:"2026-04-11"},
+  {id:9, title:"Cold outreach email that doesn't feel like spam", model:"ChatGPT", cat:"Business", tags:["sales","outreach","email"], desc:"Drafts a short, specific cold email built around one genuine observation.", body:"Write a 90-word cold outreach email to {recipient role} at {company}. Open with one specific, genuine observation about their business (not a compliment), state the one problem you help solve, and end with a low-pressure question instead of a hard ask.", views:6100, copies:2330, likes:710, rating:4.4, date:"2026-05-27"},
+  {id:10, title:"Code review with a mentoring tone", model:"Claude", cat:"Coding", tags:["code review","mentorship","best practices"], desc:"Reviews a code snippet like a supportive senior engineer, not a linter.", body:"Review the code below like a supportive senior engineer mentoring a junior teammate. Point out anything that could break in production, anything unclear to a future reader, and one thing done well. Keep the tone encouraging and specific.\n\nCode:\n{paste your code here}", views:9100, copies:3610, likes:1330, rating:4.9, date:"2026-06-08"},
+  {id:11, title:"Instagram caption pack for a product launch", model:"ChatGPT", cat:"Social Media", tags:["instagram","captions","launch"], desc:"Generates five caption variations in different tones for one launch post.", body:"Write five Instagram caption options for a launch post about {product}. Give me one each in these tones: playful, minimal, storytelling, urgency-driven, and question-based. Each under 300 characters, and suggest 5 relevant hashtags at the end.", views:5900, copies:2410, likes:820, rating:4.5, date:"2026-06-18"},
+  {id:12, title:"Isometric app icon set", model:"DALL·E", cat:"Design", tags:["icon design","isometric","ui"], desc:"A prompt template for a consistent set of isometric app icons.", body:"a set of isometric app icons representing {list 3-4 concepts}, consistent pastel color palette, soft gradient shading, rounded 3D shapes, clean white background, evenly lit, app icon style, high detail", views:4700, copies:1650, likes:590, rating:4.3, date:"2026-05-05"},
+  {id:13, title:"Turn a transcript into a blog post", model:"Claude", cat:"Writing", tags:["repurposing","blogging","transcripts"], desc:"Restructures a raw talk or podcast transcript into a readable article.", body:"Turn the transcript below into a well-structured blog post with an introduction, 3-5 subheadings, and a short conclusion. Keep the speaker's original opinions and examples, but remove filler words and false starts.\n\nTranscript:\n{paste your transcript here}", views:8800, copies:3190, likes:1120, rating:4.7, date:"2026-04-24"},
+  {id:14, title:"Negotiation prep sheet", model:"ChatGPT", cat:"Business", tags:["negotiation","strategy","planning"], desc:"Builds a one-page prep sheet before a salary or contract negotiation.", body:"Help me prepare for a negotiation about {topic}. Give me: my likely best outcome, my walk-away point, two arguments the other side might use and how to respond, and one opening line to start the conversation.", views:6300, copies:2080, likes:750, rating:4.6, date:"2026-06-01"},
+  {id:15, title:"Regex builder with plain-English explanation", model:"ChatGPT", cat:"Coding", tags:["regex","developer tools","automation"], desc:"Builds a working regex pattern and explains exactly what each part matches.", body:"Write a regular expression that matches: {describe the pattern you need}. Then explain each part of the pattern in plain English, and give three example strings: one that matches, one that partially matches, and one that should not match at all.", views:7600, copies:3350, likes:1140, rating:4.8, date:"2026-05-14"},
+  {id:16, title:"Minimalist logo concept", model:"Midjourney", cat:"Design", tags:["logo design","branding","minimalist"], desc:"A clean prompt frame for exploring minimal logo directions.", body:"minimalist logo for a brand called {brand name} in the {industry} industry, single color line art, geometric shapes, negative space technique, vector style, centered on white background --ar 1:1 --v 6", views:10300, copies:4680, likes:1780, rating:4.6, date:"2026-03-30"},
+  {id:17, title:"Lesson plan builder for any subject", model:"Gemini", cat:"Education", tags:["teaching","lesson plans","curriculum"], desc:"Drafts a 45-minute lesson plan with objectives, activity and check for understanding.", body:"Create a 45-minute lesson plan for {grade level} on the topic of {subject/topic}. Include: one learning objective, a 5-minute hook activity, the main teaching segment, a short group activity, and one exit-ticket question to check understanding.", views:5200, copies:1920, likes:670, rating:4.5, date:"2026-04-19"},
+  {id:18, title:"Meeting notes to action items", model:"Claude", cat:"Productivity", tags:["meetings","action items","organization"], desc:"Extracts clear owners and deadlines from messy meeting notes.", body:"From the raw meeting notes below, extract a clean list of action items. For each one include: the task, the likely owner (if mentioned), and a suggested deadline if one was discussed. Flag anything unclear as 'needs owner' or 'needs date'.\n\nNotes:\n{paste your meeting notes here}", views:6900, copies:2760, likes:940, rating:4.7, date:"2026-06-05"},
+  {id:19, title:"Keyword cluster to content brief", model:"ChatGPT", cat:"SEO", tags:["content strategy","keyword research","briefs"], desc:"Turns a list of related keywords into a structured content brief for a writer.", body:"Group the keywords below into 3-4 topic clusters, pick one primary keyword per cluster, and write a short content brief for each: suggested title, search intent, and 4 subheadings a writer should cover.\n\nKeywords:\n{paste your keyword list here}", views:4900, copies:1740, likes:560, rating:4.4, date:"2026-05-22"},
+  {id:20, title:"Product hero shot with reflection", model:"DALL·E", cat:"Image Generation", tags:["product photography","reflection","premium"], desc:"A premium, glossy product photo template with a reflective surface.", body:"a {product} centered on a glossy black reflective surface, dramatic single-source studio lighting, subtle rim light, deep shadows, premium commercial photography, dark gradient background, high detail", views:8100, copies:3480, likes:1290, rating:4.7, date:"2026-06-12"},
+  {id:21, title:"Refactor plan for legacy code", model:"Claude", cat:"Coding", tags:["refactoring","legacy code","architecture"], desc:"Produces a staged, low-risk plan for refactoring an old codebase.", body:"I have a legacy module described below. Propose a refactoring plan broken into small, low-risk stages I could ship independently. For each stage, note the goal, the main risk, and how I'd verify nothing broke.\n\nModule description:\n{describe the module and its problems here}", views:5500, copies:2190, likes:790, rating:4.8, date:"2026-05-09"},
+  {id:22, title:"Personal finance budget review", model:"Gemini", cat:"Finance", tags:["budgeting","personal finance","planning"], desc:"Reviews a simple income/expense breakdown and suggests adjustments.", body:"Review the monthly income and expense breakdown below. Identify the two categories with the most room to cut, suggest one realistic adjustment for each, and estimate the combined monthly savings if I made both changes.\n\nIncome and expenses:\n{paste your numbers here}", views:4300, copies:1510, likes:480, rating:4.3, date:"2026-04-27"},
+  {id:23, title:"Contract clause plain-English summary", model:"ChatGPT", cat:"Law", tags:["contracts","summaries","plain english"], desc:"Summarizes a dense contract clause in plain language and flags risk.", body:"Summarize the contract clause below in plain English in three sentences or fewer. Then flag, in one sentence, anything in it that could be unusually risky for the party signing it.\n\nClause:\n{paste the clause here}", views:3900, copies:1330, likes:410, rating:4.4, date:"2026-06-20"},
+  {id:24, title:"Short-form video hook generator", model:"ChatGPT", cat:"Video", tags:["short-form video","hooks","scriptwriting"], desc:"Writes five scroll-stopping opening lines for a short video on any topic.", body:"Write five different 3-second spoken hooks for a short-form video about {topic}. Each should use a different technique: a bold claim, a question, a stat, a mistake to avoid, and a mini-story opener.", views:7200, copies:2960, likes:1050, rating:4.6, date:"2026-06-16"}
+];
+
+const CATEGORIES = [
+  {name:"ChatGPT", icon:"💬"}, {name:"Claude", icon:"🧠"}, {name:"Gemini", icon:"✨"},
+  {name:"Midjourney", icon:"🎨"}, {name:"DALL·E", icon:"🖼️"}, {name:"Stable Diffusion", icon:"🌊"},
+  {name:"Coding", icon:"⌨️"}, {name:"Marketing", icon:"📣"}, {name:"Writing", icon:"✍️"},
+  {name:"SEO", icon:"🔍"}, {name:"Business", icon:"💼"}, {name:"Productivity", icon:"⏱️"},
+  {name:"Education", icon:"🎓"}, {name:"Social Media", icon:"📱"}, {name:"Design", icon:"🧩"},
+  {name:"Finance", icon:"💰"}, {name:"Law", icon:"⚖️"}, {name:"Video", icon:"🎬"}
+];
+
+/* ---------------- STATE ---------------- */
+const state = { search:"", model:"all", sort:"trending", favorites:new Set() };
+
+/* ---------------- THEME ---------------- */
+const root = document.documentElement;
+const themeToggle = document.getElementById('themeToggle');
+function applyInitialTheme(){
+  const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+  root.setAttribute('data-theme', prefersLight ? 'light' : 'dark');
+}
+applyInitialTheme();
+themeToggle.addEventListener('click', () => {
+  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+});
+
+/* ---------------- CATEGORY GRID ---------------- */
+const catGrid = document.getElementById('catGrid');
+catGrid.innerHTML = CATEGORIES.map(c => {
+  const count = PROMPTS.filter(p => p.cat === c.name || p.model === c.name).length;
+  return `<button class="cat-card" data-cat="${c.name}" style="text-align:left;width:100%;border-style:solid;">
+    <div class="ic">${c.icon}</div>
+    <div class="nm">${c.name}</div>
+    <div class="ct">${count || Math.floor(Math.random()*300)+40} prompts</div>
+  </button>`;
+}).join('');
+catGrid.addEventListener('click', e => {
+  const card = e.target.closest('.cat-card');
+  if(!card) return;
+  state.search = card.dataset.cat.toLowerCase();
+  document.getElementById('searchInput').value = card.dataset.cat;
+  document.getElementById('explore').scrollIntoView({behavior:'smooth'});
+  render();
+});
+
+/* ---------------- FILTER CONTROLS ---------------- */
+document.querySelectorAll('.chip[data-filter]').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.chip[data-filter]').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    state.model = chip.dataset.filter;
+    render();
+  });
+});
+document.getElementById('sortSelect').addEventListener('change', e => { state.sort = e.target.value; render(); });
+document.getElementById('heroSearchForm').addEventListener('submit', e => {
+  e.preventDefault();
+  state.search = document.getElementById('searchInput').value.trim().toLowerCase();
+  document.getElementById('explore').scrollIntoView({behavior:'smooth'});
+  render();
+});
+document.querySelectorAll('.quick-chip').forEach(q => {
+  q.addEventListener('click', () => {
+    document.getElementById('searchInput').value = q.dataset.quick;
+    state.search = q.dataset.quick;
+    document.getElementById('explore').scrollIntoView({behavior:'smooth'});
+    render();
+  });
+});
+document.querySelectorAll('[data-quick-footer]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    state.model = a.dataset.quickFooter;
+    document.querySelectorAll('.chip[data-filter]').forEach(c => c.classList.toggle('active', c.dataset.filter === a.dataset.quickFooter));
+    document.getElementById('explore').scrollIntoView({behavior:'smooth'});
+    render();
+  });
+});
+
+/* ---------------- RENDER GRID ---------------- */
+const grid = document.getElementById('promptGrid');
+const resultsCount = document.getElementById('resultsCount');
+
+function iconEye(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>'; }
+function iconCopy(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>'; }
+function iconStar(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>'; }
+function iconHeart(){ return '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.3 2 4.5 5.6 4c2-.3 3.8.7 4.9 2.3C11.6 4.7 13.4 3.7 15.4 4c3.6.5 5.2 4.3 3.6 7.7C19.5 16.1 12 21 12 21z" stroke-width="2"/></svg>'; }
+
+function getFiltered(){
+  let list = PROMPTS.filter(p => {
+    const matchesModel = state.model === 'all' || p.model === state.model;
+    const q = state.search;
+    const matchesSearch = !q || p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) ||
+      p.cat.toLowerCase().includes(q) || p.model.toLowerCase().includes(q) || p.tags.some(t => t.toLowerCase().includes(q));
+    return matchesModel && matchesSearch;
+  });
+  switch(state.sort){
+    case 'newest': list.sort((a,b) => new Date(b.date) - new Date(a.date)); break;
+    case 'copied': list.sort((a,b) => b.copies - a.copies); break;
+    case 'liked': list.sort((a,b) => b.likes - a.likes); break;
+    case 'rated': list.sort((a,b) => b.rating - a.rating); break;
+    default: list.sort((a,b) => (b.views + b.copies*2) - (a.views + a.copies*2));
+  }
+  return list;
+}
+
+function cardHTML(p){
+  const isFav = state.favorites.has(p.id);
+  return `<article class="p-card" data-id="${p.id}">
+    <div class="p-top">
+      <span class="model-badge">${p.model}</span>
+      <button class="fav-btn ${isFav?'active':''}" data-fav="${p.id}" aria-label="Save to favorites">${iconHeart()}</button>
+    </div>
+    <h3>${p.title}</h3>
+    <p class="p-desc">${p.desc}</p>
+    <div class="p-tags">${p.tags.slice(0,3).map(t=>`<span class="p-tag">#${t}</span>`).join('')}</div>
+    <div class="p-meta">
+      <span>${iconEye()} ${p.views.toLocaleString()}</span>
+      <span>${iconStar()} ${p.rating}</span>
+      <span>${iconCopy()} ${p.copies.toLocaleString()}</span>
+    </div>
+    <div class="p-foot">
+      <button class="copy-btn" data-copy="${p.id}">${iconCopy()} Copy prompt</button>
+    </div>
+  </article>`;
+}
+
+function render(){
+  const list = getFiltered();
+  resultsCount.textContent = state.search
+    ? `${list.length} results for “${state.search}”`
+    : `Showing all ${list.length} prompts`;
+  grid.innerHTML = list.length ? list.map(cardHTML).join('') : `<div class="empty-state" style="grid-column:1/-1;"><b>No prompts match that search</b>Try a different keyword or clear the model filter.</div>`;
+  attachTilt(grid.querySelectorAll('.p-card'));
+}
+
+/* ---------------- CARD INTERACTIONS ---------------- */
+grid.addEventListener('click', e => {
+  const favBtn = e.target.closest('[data-fav]');
+  if(favBtn){
+    e.stopPropagation();
+    const id = Number(favBtn.dataset.fav);
+    state.favorites.has(id) ? state.favorites.delete(id) : state.favorites.add(id);
+    favBtn.classList.toggle('active');
+    document.getElementById('favCount').textContent = state.favorites.size;
+    return;
+  }
+  const copyBtn = e.target.closest('[data-copy]');
+  if(copyBtn){
+    e.stopPropagation();
+    copyPrompt(Number(copyBtn.dataset.copy), copyBtn);
+    return;
+  }
+  const card = e.target.closest('.p-card');
+  if(card) openModal(Number(card.dataset.id));
+});
+
+function copyPrompt(id, btnEl){
+  const p = PROMPTS.find(x => x.id === id);
+  const text = p.body;
+  const done = () => {
+    if(btnEl){
+      const original = btnEl.innerHTML;
+      btnEl.classList.add('copied');
+      btnEl.innerHTML = 'Copied ✓';
+      setTimeout(() => { btnEl.classList.remove('copied'); btnEl.innerHTML = original; }, 1600);
+    }
+    showToast('Prompt copied to clipboard');
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+function fallbackCopy(text, cb){
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); }catch(err){}
+  document.body.removeChild(ta);
+  cb();
+}
+
+/* ---------------- MODAL ---------------- */
+const modalBack = document.getElementById('modalBack');
+const modalCard = document.getElementById('modalCard');
+function openModal(id){
+  const p = PROMPTS.find(x => x.id === id);
+  modalCard.innerHTML = `
+    <div class="modal-top">
+      <div>
+        <span class="model-badge">${p.model}</span>
+        <h2>${p.title}</h2>
+        <p class="p-desc">${p.desc}</p>
+      </div>
+      <button class="modal-close" id="modalCloseBtn" aria-label="Close">✕</button>
+    </div>
+    <div class="p-tags">${p.tags.map(t=>`<span class="p-tag">#${t}</span>`).join('')}</div>
+    <div class="modal-body">${p.body.replace(/</g,'&lt;')}</div>
+    <div class="p-foot" style="margin-top:16px;">
+      <button class="copy-btn" data-copy="${p.id}">${iconCopy()} Copy full prompt</button>
+      <button class="fav-btn ${state.favorites.has(p.id)?'active':''}" data-fav="${p.id}" aria-label="Save to favorites">${iconHeart()}</button>
+    </div>`;
+  modalBack.classList.add('open');
+  document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+}
+function closeModal(){ modalBack.classList.remove('open'); }
+modalBack.addEventListener('click', e => { if(e.target === modalBack) closeModal(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+modalCard.addEventListener('click', e => {
+  const favBtn = e.target.closest('[data-fav]');
+  if(favBtn){
+    const id = Number(favBtn.dataset.fav);
+    state.favorites.has(id) ? state.favorites.delete(id) : state.favorites.add(id);
+    favBtn.classList.toggle('active');
+    document.getElementById('favCount').textContent = state.favorites.size;
+  }
+  const copyBtn = e.target.closest('[data-copy]');
+  if(copyBtn) copyPrompt(Number(copyBtn.dataset.copy), copyBtn);
+});
+
+/* ---------------- 3D TILT ---------------- */
+function attachTilt(elements){
+  elements.forEach(el => {
+    el.addEventListener('mousemove', e => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transform = `rotateX(${(-y*9).toFixed(2)}deg) rotateY(${(x*11).toFixed(2)}deg) translateY(-3px)`;
+    });
+    el.addEventListener('mouseleave', () => { el.style.transform = 'rotateX(0) rotateY(0) translateY(0)'; });
+  });
+}
+attachTilt(document.querySelectorAll('.float-card'));
+document.getElementById('heroStage').addEventListener('mousemove', e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - 0.5;
+  const y = (e.clientY - r.top) / r.height - 0.5;
+  document.querySelectorAll('.float-card').forEach((el,i) => {
+    const depth = (i+1) * 6;
+    el.style.transform = `translate(${x*depth}px, ${y*depth}px) rotateZ(${(x*3).toFixed(1)}deg)`;
+  });
+});
+
+/* ---------------- TOAST ---------------- */
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+/* ---------------- INIT ---------------- */
+render();
+</script>
+</body>
+</html>
